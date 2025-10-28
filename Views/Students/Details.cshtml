@@ -1,0 +1,18 @@
+@model StudentResults.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<h2>Details - @Model.FullName</h2>
+
+<table class="table">
+    <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+    <tr><th>Roll Number</th><td>@Model.RollNumber</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Date of Birth</th><td>@Model.DateOfBirth?.ToString("yyyy-MM-dd")</td></tr>
+</table>
+
+<p>
+    <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+    <a class="btn btn-info" asp-action="Transcript" asp-route-id="@Model.Id">View Transcript</a>
+</p>

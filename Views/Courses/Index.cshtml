@@ -1,0 +1,26 @@
+@model IEnumerable<StudentResults.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h2>Courses</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Code</th>
+            <th>Credits</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var course in Model)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.Code</td>
+                <td>@course.Credits</td>
+            </tr>
+        }
+    </tbody>
+</table>

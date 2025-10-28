@@ -1,0 +1,39 @@
+@model StudentResults.Models.Student
+@{
+    ViewData["Title"] = "Transcript";
+}
+
+<h2>Transcript - @Model.FullName (@Model.RollNumber)</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Credits</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Results != null && Model.Results.Any())
+        {
+            foreach(var r in Model.Results)
+            {
+                <tr>
+                    <td>@(r.Course?.Title ?? "N/A")</td>
+                    <td>@r.Marks</td>
+                    <td>@r.Grade</td>
+                    <td>@(r.Course?.Credits ?? 0)</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4">No results available</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>GPA: @(ViewBag.GPA ?? "N/A")</h4>
